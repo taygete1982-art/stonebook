@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ebd8">
+  <title>Книга Камней</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Экран вступления (интро) -->
+  <div id="introScreen" class="intro-screen hidden">
+    <div class="intro-card">
+      <h1 id="introTitle">Книга Камней</h1>
+      <p id="introText"></p>
+      <button id="startBtn" type="button" class="intro-start delayed">Начать путь</button>
+    </div>
+  </div>
+
+  <!-- Оверлей перехода между главами -->
+  <div id="chapterScreen" class="chapter-screen hidden">
+    <div class="chapter-card">
+      <h1 id="chapterTitle"></h1>
+      <p id="chapterLine"></p>
+    </div>
+  </div>
+
+  <div id="ui">
+    <div class="status">
+      <span id="gardenInfo">Глава 1 — Рассвет | Страница 1/41</span>
+      <span id="statusLine2"><span id="moves">0</span> ходов · идеал: <span id="parMoves">?</span><span id="pageInfo"></span></span>
+    </div>
+    <div id="mechHint" class="mech-hint hidden"></div>
+    <div id="hudButtons">
+      <button id="undoBtn" type="button" class="hud-icon" title="Отменить">↺</button>
+      <button id="hintBtn" type="button" class="hud-icon" title="Подсказка">?</button>
+      <button id="menuBtn" type="button" class="hud-icon" title="Меню">☰</button>
+    </div>
+  </div>
+
+  <!-- Оверлей победы = страница книги (Этап 3.3) -->
+  <div id="winOverlay" class="win-overlay hidden">
+    <div class="win-page">
+      <div class="win-seal" id="winSeal"></div>
+      <h2 id="winTitle">Гармония достигнута</h2>
+      <p id="winStats">Пройдено за 95 ходов (Идеал: 116)</p>
+      <div class="win-buttons">
+        <button id="nextLevelBtn" type="button" class="book-btn book-btn-primary">Следующая страница →</button>
+        <button id="replayBtn" type="button" class="book-btn">Повторить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Меню = раскрытая книга (Этап 3.1) -->
+  <div id="menu" class="menu hidden">
+    <div class="book">
+      <div class="book-spine"></div>
+      <nav class="book-toc" id="bookToc">
+        <h1 class="book-title">Книга Камней</h1>
+        <button class="toc-item" data-section="continue">Продолжить</button>
+        <button class="toc-item" data-section="chapters">Главы</button>
+        <button class="toc-item" data-section="samsara">Сансара</button>
+        <button class="toc-item" data-section="daily">Страница дня</button>
+        <button class="toc-item" data-section="book">Книга</button>
+        <button class="toc-item" data-section="settings">Настройки</button>
+      </nav>
+      <div class="book-content" id="bookContent"></div>
+      <button class="book-close" id="menuCloseBtn" title="Закрыть">✕</button>
+    </div>
+  </div>
+
+  <!-- Финальный экран -->
+  <div id="finaleScreen" class="finale-screen hidden">
+    <div class="finale-card">
+      <h1 id="finaleTitle">Гармония достигнута</h1>
+      <p id="finaleText"></p>
+      <div class="finale-buttons">
+        <button id="restartBtn" type="button" class="finale-restart">Вернуться в Сад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Лоадер -->
+  <div id="loader" class="loader hidden">
+    <div class="loader-text">Генерация сада...</div>
+  </div>
+
+  <script src="solver.js"></script>
+  <script src="levels.js"></script>
+  <script src="systems.js"></script>
+  <script src="game.js"></script>
+  <script src="render.js"></script>
+  <script src="physics.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
